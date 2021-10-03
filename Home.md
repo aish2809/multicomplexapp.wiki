@@ -4,3 +4,8 @@ Dockerrun.aws.json - More information on multi container docker can be found on 
 https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_v2config.html
 https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker_ecstutorial.html
 https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker.html
+
+
+In multicontainer docker every image runs inside a container, and container is given a hostname. So when we run using docker-compose file or dockerrun.aws.json file we provide come name to the container and that name becomes the hostname, so that name is being referred in nginx upstream default.conf file.
+Any request coming in "/", redirect it to client upstream and client upstream should redirect it to server with hostname client.
+You can see how redis and postgres hostnames gets referred in docker-compose file in worker and api services
